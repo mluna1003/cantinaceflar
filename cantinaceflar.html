@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Listado de Frases con Clave</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        #contenido {
+            display: none;
+            margin-top: 20px;
+        }
+        .frase {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Ingrese la clave para acceder</h1>
+    <input type="password" id="clave" placeholder="Clave" />
+    <button onclick="verificarClave()">Entrar</button>
+
+    <div id="contenido">
+        <h2>Listado de Frases</h2>
+        <div class="frase">
+            <input type="checkbox" id="frase1" />
+            <label for="frase1">1. Frase número uno</label>
+        </div>
+        <div class="frase">
+            <input type="checkbox" id="frase2" />
+            <label for="frase2">2. Frase número dos</label>
+        </div>
+        <div class="frase">
+            <input type="checkbox" id="frase3" />
+            <label for="frase3">3. Frase número tres</label>
+        </div>
+        <div class="frase">
+            <input type="checkbox" id="frase4" />
+            <label for="frase4">4. Frase número cuatro</label>
+        </div>
+        <div class="frase">
+            <input type="checkbox" id="frase5" />
+            <label for="frase5">5. Frase número cinco</label>
+        </div>
+        <div class="frase">
+            <input type="checkbox" id="frase6" />
+            <label for="frase6">6. Frase número seis</label>
+        </div>
+    </div>
+
+    <script>
+        const claveCorrecta = "15051003";
+
+        function verificarClave() {
+            const ingresoClave = document.getElementById("clave").value;
+            if (ingresoClave === claveCorrecta) {
+                document.getElementById("contenido").style.display = "block";
+                document.querySelector("h1").style.display = "none";
+                document.getElementById("clave").style.display = "none";
+                document.querySelector("button").style.display = "none";
+            } else {
+                alert("Clave incorrecta. Intenta de nuevo.");
+            }
+        }
+    </script>
+</body>
+</html>
